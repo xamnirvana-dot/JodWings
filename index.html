@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Center</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Support Center home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Support Center</span>
+      </a>
+      <nav class="top-nav" aria-label="Support navigation">
+        <a href="#answers">Answers</a>
+        <a href="#contact">Contact</a>
+        <a href="#status">Status</a>
+      </nav>
+      <a class="header-action" href="#ticket">
+        <i data-lucide="send" aria-hidden="true"></i>
+        <span>Open ticket</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="support-intro" aria-labelledby="support-title">
+        <div class="intro-copy">
+          <p class="eyebrow">Support Desk</p>
+          <h1 id="support-title">Get help without losing momentum.</h1>
+          <p class="intro-text">
+            Search common questions, check service health, or send the support team a detailed ticket.
+          </p>
+
+          <form class="search-panel" role="search" aria-label="Search support articles">
+            <label for="support-search">Search support</label>
+            <div class="search-input">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input
+                id="support-search"
+                type="search"
+                autocomplete="off"
+                placeholder="Try billing, password, integrations..."
+              />
+            </div>
+          </form>
+
+          <div class="quick-actions" aria-label="Quick support options">
+            <a class="quick-action" href="#ticket">
+              <span class="icon-box"><i data-lucide="message-square" aria-hidden="true"></i></span>
+              <span>
+                <strong>Ticket</strong>
+                <small>Best for detailed issues</small>
+              </span>
+            </a>
+            <a class="quick-action" href="mailto:support@example.com">
+              <span class="icon-box coral"><i data-lucide="mail" aria-hidden="true"></i></span>
+              <span>
+                <strong>Email</strong>
+                <small>support@example.com</small>
+              </span>
+            </a>
+            <a class="quick-action" href="#contact">
+              <span class="icon-box amber"><i data-lucide="headphones" aria-hidden="true"></i></span>
+              <span>
+                <strong>Live help</strong>
+                <small>Weekdays, 9 AM to 6 PM</small>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="support-visual" aria-label="Support overview">
+          <img src="assets/support-panel.svg" alt="" />
+          <div class="service-card" id="status">
+            <div>
+              <span class="status-dot" aria-hidden="true"></span>
+              <strong>All systems operational</strong>
+            </div>
+            <p>Median first reply: 18 minutes</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="content-grid" aria-label="Support content">
+        <section class="answers-panel" id="answers" aria-labelledby="answers-title">
+          <div class="section-heading">
+            <p class="eyebrow">Help Library</p>
+            <h2 id="answers-title">Popular answers</h2>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="FAQ categories">
+            <button class="tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">Popular</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="account">Account</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="billing">Billing</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="technical">Technical</button>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <article class="faq-item" data-category="account">
+              <button type="button" aria-expanded="true">
+                <span>How do I reset my password?</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="faq-answer">
+                <p>Use the reset link on the sign-in page. If you do not receive the email within five minutes, check spam and confirm the email address matches your account.</p>
+              </div>
+            </article>
+            <article class="faq-item" data-category="billing">
+              <button type="button" aria-expanded="false">
+                <span>Where can I download invoices?</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>Invoices are available from Billing under Workspace settings. Account owners and billing admins can download PDF copies at any time.</p>
+              </div>
+            </article>
+            <article class="faq-item" data-category="technical">
+              <button type="button" aria-expanded="false">
+                <span>Why is my integration not syncing?</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>Most sync issues come from expired permissions. Reconnect the integration, then run a manual sync from the integrations page.</p>
+              </div>
+            </article>
+            <article class="faq-item" data-category="account">
+              <button type="button" aria-expanded="false">
+                <span>Can I invite teammates?</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>Admins can invite teammates from Members. Choose the correct role before sending the invite so access is ready when they join.</p>
+              </div>
+            </article>
+            <article class="faq-item" data-category="billing">
+              <button type="button" aria-expanded="false">
+                <span>How do refunds work?</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="faq-answer" hidden>
+                <p>Refund eligibility depends on plan type and billing date. Send the support team your workspace name and invoice number for a quick review.</p>
+              </div>
+            </article>
+          </div>
+
+          <p class="empty-state" id="empty-state" hidden>No matching answers yet. Send a ticket and the team will help.</p>
+        </section>
+
+        <aside class="ticket-panel" id="ticket" aria-labelledby="ticket-title">
+          <div class="section-heading">
+            <p class="eyebrow">Contact</p>
+            <h2 id="ticket-title">Open a ticket</h2>
+          </div>
+
+          <form class="ticket-form" id="ticket-form">
+            <div class="form-row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="form-row">
+              <label for="topic">Topic</label>
+              <select id="topic" name="topic" required>
+                <option value="">Choose a topic</option>
+                <option>Account access</option>
+                <option>Billing</option>
+                <option>Technical issue</option>
+                <option>Product question</option>
+              </select>
+            </div>
+            <fieldset class="urgency-group">
+              <legend>Urgency</legend>
+              <label>
+                <input type="radio" name="urgency" value="normal" checked />
+                <span>Normal</span>
+              </label>
+              <label>
+                <input type="radio" name="urgency" value="urgent" />
+                <span>Urgent</span>
+              </label>
+            </fieldset>
+            <div class="form-row">
+              <label for="message">What happened?</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button class="submit-button" type="submit">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Submit ticket</span>
+            </button>
+            <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+          </form>
+        </aside>
+      </section>
+
+      <section class="resource-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-heading">
+          <p class="eyebrow">More Ways In</p>
+          <h2 id="contact-title">Choose the right path</h2>
+        </div>
+        <div class="resource-grid">
+          <article class="resource-card">
+            <span class="icon-box"><i data-lucide="book-open" aria-hidden="true"></i></span>
+            <h3>Guides</h3>
+            <p>Step-by-step articles for setup, account management, billing, and common product workflows.</p>
+            <a href="#answers">Browse answers</a>
+          </article>
+          <article class="resource-card">
+            <span class="icon-box coral"><i data-lucide="message-circle" aria-hidden="true"></i></span>
+            <h3>Chat</h3>
+            <p>Use chat for quick questions during weekday business hours. Ticket follow-up continues by email.</p>
+            <a href="#ticket">Start request</a>
+          </article>
+          <article class="resource-card">
+            <span class="icon-box amber"><i data-lucide="activity" aria-hidden="true"></i></span>
+            <h3>Status</h3>
+            <p>Service health is monitored around the clock with updates posted for active incidents.</p>
+            <a href="#status">View status</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Support Center</span>
+      <a href="mailto:support@example.com">support@example.com</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
